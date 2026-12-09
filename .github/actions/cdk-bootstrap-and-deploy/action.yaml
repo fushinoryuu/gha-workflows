@@ -1,0 +1,24 @@
+name: 'CDK Bootstrap and Deploy'
+description: 'Bootstrap and deploy CDK stacks'
+
+inputs:
+  stack-names:
+    description: 'Comma-separated stack names'
+    required: true
+  aws-account-id:
+    description: 'AWS account ID'
+    required: true
+  aws-region:
+    description: 'AWS region'
+    required: true
+  run-bootstrap:
+    description: 'Run bootstrap?'
+    required: true
+    default: 'false'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: placeholder step
+      shell: pwsh
+      run: ${{ github.action_path }}/bootstrap-and-deploy.ps1 -stackNames ${{ inputs.stack-names }} -awsAccountId ${{ inputs.aws-account-id }} -awsRegion ${{ inputs.aws-region }} -runBootstrap ${{ inputs.run-bootstrap }}

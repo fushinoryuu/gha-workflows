@@ -9,6 +9,10 @@ param (
     [string]$runBootstrap = "false"
 )
 
+# Native commands (npx) don't throw on failure unless this is set, so a failed deploy would be hidden
+$ErrorActionPreference = "Stop"
+$PSNativeCommandUseErrorActionPreference = $true
+
 Write-Host "----- Inputs -----"
 Write-Host "Stack Names: $stackNames"
 Write-Host "Account ID: $awsAccountId"
@@ -16,17 +20,16 @@ Write-Host "Region: $awsRegion"
 Write-Host "Run Bootstrap? $runBootstrap"
 Write-Host "------------------"
 
-
-if ($runBootstrap -eq "true") {
-    Write-Host "Running bootstrap..."
-    npx cdk bootstrap "aws://$awsAccountId/$awsRegion"
-}
-
 # Split on commas, trim whitespace and drop empty entries (an empty name would deploy every stack)
 $stacks = @($stackNames -split "," | ForEach-Object { $_.Trim() } | Where-Object { $_ })
 
 if ($stacks.Count -eq 0) {
     throw "No stack names were provided"
+}
+
+if ($runBootstrap -eq "true") {
+    Write-Host "Running bootstrap..."
+    npx cdk bootstrap "aws://$awsAccountId/$awsRegion"
 }
 
 foreach ($stack in $stacks) {

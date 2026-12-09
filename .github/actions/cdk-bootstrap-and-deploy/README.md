@@ -5,7 +5,10 @@
   - stack-names - Comma-separated stack names.
   - aws-account-id - AWS account.
   - aws-region - AWS region.
-  - run-bootstrap - Flag on wether or not to run the bootstrap step. Valid inputs are true or false, defaults to false.
+  - run-bootstrap - Flag on whether or not to run the bootstrap step. Valid inputs are true or false, defaults to false.
+- Prerequisites: this action doesn't set up AWS credentials or install dependencies, and it runs `npx cdk` from the repo root. Before it, the calling workflow needs to:
+  - Configure AWS credentials, for example with `aws-actions/configure-aws-credentials`.
+  - Install the project's dependencies, for example with `npm ci`.
 
 ## Usage
 

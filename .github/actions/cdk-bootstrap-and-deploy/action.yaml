@@ -19,6 +19,6 @@ inputs:
 runs:
   using: 'composite'
   steps:
-    - name: placeholder step
+    - name: Bootstrap and deploy CDK stacks
       shell: pwsh
-      run: ${{ github.action_path }}/bootstrap-and-deploy.ps1 -stackNames ${{ inputs.stack-names }} -awsAccountId ${{ inputs.aws-account-id }} -awsRegion ${{ inputs.aws-region }} -runBootstrap ${{ inputs.run-bootstrap }}
+      run: ${{ github.action_path }}/bootstrap-and-deploy.ps1 -stackNames "${{ inputs.stack-names }}" -awsAccountId "${{ inputs.aws-account-id }}" -awsRegion "${{ inputs.aws-region }}" -runBootstrap "${{ inputs.run-bootstrap }}"

@@ -13,7 +13,7 @@ inputs:
     required: true
   run-bootstrap:
     description: 'Run bootstrap?'
-    required: true
+    required: false
     default: 'false'
 
 runs:

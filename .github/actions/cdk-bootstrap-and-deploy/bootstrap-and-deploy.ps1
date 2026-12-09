@@ -5,6 +5,7 @@ param (
     [string]$awsAccountId,
     [Parameter(Mandatory = $true)]
     [string]$awsRegion,
+    [Parameter(Mandatory = $false)]
     [string]$runBootstrap = "false"
 )
 

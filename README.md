@@ -5,4 +5,6 @@ A collection of GHA workflows that I use all the time.
 ## Available actions and workflows:
 
 - **[cache-docker-image](.github/actions/cache-docker-image)**
+- **[cdk-bootstrap-and-deploy](.github/actions/cdk-bootstrap-and-deploy)**
+- **[code-coverage-pr-comment](.github/actions/code-coverage-pr-comment)**
 - **[secret-scanner](.github/workflows/secret-scanner.yaml)**

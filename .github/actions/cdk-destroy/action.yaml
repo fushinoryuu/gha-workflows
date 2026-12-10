@@ -15,4 +15,4 @@ runs:
   steps:
     - name: Destroy CDK stacks
       shell: pwsh
-      run: ${{ github.action_path }}/cdk-destroy.ps1 -stackNames "${{ inputs.stack-names }}" -context "${{ inputs.context }}"
+      run: ${{ github.action_path }}/../../scripts/cdk-stacks.ps1 -command destroy -stackNames "${{ inputs.stack-names }}" -context "${{ inputs.context }}"

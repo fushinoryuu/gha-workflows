@@ -15,4 +15,4 @@ runs:
   steps:
     - name: Deploy CDK stacks
       shell: pwsh
-      run: ${{ github.action_path }}/cdk-deploy.ps1 -stackNames "${{ inputs.stack-names }}" -context "${{ inputs.context }}"
+      run: ${{ github.action_path }}/../../scripts/cdk-stacks.ps1 -command deploy -stackNames "${{ inputs.stack-names }}" -context "${{ inputs.context }}"

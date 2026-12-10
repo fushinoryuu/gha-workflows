@@ -1,12 +1,6 @@
 param (
     [Parameter(Mandatory = $true)]
     [string]$stackNames,
-    [Parameter(Mandatory = $true)]
-    [string]$awsAccountId,
-    [Parameter(Mandatory = $true)]
-    [string]$awsRegion,
-    [Parameter(Mandatory = $false)]
-    [string]$runBootstrap = "false",
     [Parameter(Mandatory = $false)]
     [string]$context = ""
 )
@@ -17,9 +11,6 @@ $PSNativeCommandUseErrorActionPreference = $true
 
 Write-Host "----- Inputs -----"
 Write-Host "Stack Names: $stackNames"
-Write-Host "Account ID: $awsAccountId"
-Write-Host "Region: $awsRegion"
-Write-Host "Run Bootstrap? $runBootstrap"
 Write-Host "Context: $context"
 Write-Host "------------------"
 
@@ -32,11 +23,6 @@ if ($stacks.Count -eq 0) {
 
 # Turns "stage=dev,foo=bar" into: -c stage=dev -c foo=bar
 $contextArgs = @($context -split "," | ForEach-Object { $_.Trim() } | Where-Object { $_ } | ForEach-Object { "-c"; $_ })
-
-if ($runBootstrap -eq "true") {
-    Write-Host "Running bootstrap..."
-    npx cdk bootstrap "aws://$awsAccountId/$awsRegion"
-}
 
 foreach ($stack in $stacks) {
     Write-Host "Deploying stack: $stack`n"

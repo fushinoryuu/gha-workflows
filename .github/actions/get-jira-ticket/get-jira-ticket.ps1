@@ -1,15 +1,9 @@
-param (
-    [Parameter(Mandatory = $true)]
-    [string]$saveJiraTicketToEnv
-)
-
 Import-Module $PSScriptRoot/../../scripts/string-utils.psm1
 
 $githubHeadRef = $env:GITHUB_HEAD_REF
 $githubRef = $env:GITHUB_REF
 
 Write-Host "----- Inputs -----"
-Write-Host "Save Jira ticket as env variable? $saveJiraTicketToEnv"
 Write-Host "Head Ref: $githubHeadRef"
 Write-Host "Ref: $githubRef"
 Write-Host "------------------"
@@ -41,9 +35,5 @@ if (IsStringEmpty -givenString $jiraTicket) {
     exit 1
 }
 
-Write-Host "Jira Ticket: $jiraTicket"
-
-if ($saveJiraTicketToEnv -eq "true") {
-    Write-Output "JIRA_TICKET=$jiraTicket" | Out-File -FilePath $env:GITHUB_ENV -Encoding UTF8 -Append
-    Write-Host "Saved Jira ticket to env"
-}
+Write-Output "JIRA_TICKET=$jiraTicket" | Out-File -FilePath $env:GITHUB_ENV -Encoding UTF8 -Append
+Write-Host "Saved Jira ticket $jiraTicket to env"

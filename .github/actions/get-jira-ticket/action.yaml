@@ -1,14 +1,9 @@
 name: 'Get Jira Ticket'
 description: 'Get Jira ticket from branch name'
 
-inputs:
-  save-jira-ticket:
-    description: 'Save Jira ticket to env variable'
-    required: true
-
 runs:
   using: 'composite'
   steps:
     - name: Get Jira ticket
       shell: pwsh
-      run: ${{ github.action_path }}/get-jira-ticket.ps1 -saveJiraTicketToEnv "${{ inputs.save-jira-ticket }}"
+      run: ${{ github.action_path }}/get-jira-ticket.ps1

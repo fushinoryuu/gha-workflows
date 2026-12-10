@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Deploy Storefront Stacks
-        uses: fushinoryuu/gha-workflows/.github/actions/cdk-bootstrap-and-deploy@main
+        uses: fushinoryuu/gha-workflows/.github/actions/cdk-deploy@main
         with:
           stack-names: db,orders
           context: stage=dev

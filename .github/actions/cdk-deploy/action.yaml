@@ -1,0 +1,18 @@
+name: 'CDK Deploy'
+description: 'Deploy CDK stacks'
+
+inputs:
+  stack-names:
+    description: 'Comma-separated stack names'
+    required: true
+  context:
+    description: 'Comma-separated CDK context values, e.g. stage=dev'
+    required: false
+    default: ''
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Deploy CDK stacks
+      shell: pwsh
+      run: ${{ github.action_path }}/../../scripts/cdk-stacks.ps1 -command deploy -stackNames "${{ inputs.stack-names }}" -context "${{ inputs.context }}"

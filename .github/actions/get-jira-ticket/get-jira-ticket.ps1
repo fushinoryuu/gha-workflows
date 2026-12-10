@@ -1,20 +1,20 @@
-Import-Module $PSScriptRoot/../scripts/string-utils.psm1
-    
 param (
     [Parameter(Mandatory = $true)]
-    [string]$saveJitaTicketToEnv
+    [string]$saveJiraTicketToEnv
 )
+
+Import-Module $PSScriptRoot/../../scripts/string-utils.psm1
 
 $githubHeadRef = $env:GITHUB_HEAD_REF
 $githubRef = $env:GITHUB_REF
 
 Write-Host "----- Inputs -----"
-Write-Host "Save Jira ticket as env variable? $saveJitaTicketToEnv"
+Write-Host "Save Jira ticket as env variable? $saveJiraTicketToEnv"
 Write-Host "Head Ref: $githubHeadRef"
 Write-Host "Ref: $githubRef"
 Write-Host "------------------"
 
-if ( IsStringEmpty -givenString $githubHeadRef -eq $true) {
+if (IsStringEmpty -givenString $githubHeadRef) {
     $branchName = $githubRef
 } else {
     $branchName = $githubHeadRef
@@ -36,14 +36,14 @@ if ($branchName.StartsWith("dependabot/")) {
     }
 }
 
-if ( IsStringEmpty -givenString $jiraTicket -eq $true) {
+if (IsStringEmpty -givenString $jiraTicket) {
     Write-Error "Jira ticket not found"
     exit 1
 }
 
 Write-Host "Jira Ticket: $jiraTicket"
 
-if ($saveJitaTicketToEnv -eq "true") {
+if ($saveJiraTicketToEnv -eq "true") {
     Write-Output "JIRA_TICKET=$jiraTicket" | Out-File -FilePath $env:GITHUB_ENV -Encoding UTF8 -Append
     Write-Host "Saved Jira ticket to env"
 }

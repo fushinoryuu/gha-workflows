@@ -15,7 +15,7 @@ jobs:
   example-job:
     runs-on: ubuntu-latest
     steps:
-      - name: Destroy Storefront Stacks
+      - name: Get Jira ticket
         uses: fushinoryuu/gha-workflows/.github/actions/get-jira-ticket@main
         with:
           save-jira-ticket: true

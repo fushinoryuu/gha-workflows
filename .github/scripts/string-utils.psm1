@@ -1,6 +1,7 @@
 function IsStringEmpty {
     param(
         [Parameter(Mandatory = $true)]
+        [AllowEmptyString()]
         [string]$givenString
     )
 

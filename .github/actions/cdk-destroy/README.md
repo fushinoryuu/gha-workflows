@@ -1,6 +1,6 @@
 # cdk-destroy
 
-- Allows the user to run bootstrap on an account and deploy a list of stacks using CDK.
+- Allows the user to destroy a list of stacks using CDK.
 - Inputs:
   - stack-names - Comma-separated stack names.
   - context - Optional comma-separated CDK context values, passed to CDK as `-c` flags. For example, `stage=dev` or `stage=prod,otherKey=value`. Values can't contain commas.
@@ -19,8 +19,8 @@ jobs:
   example-job:
     runs-on: ubuntu-latest
     steps:
-      - name: Deploy Storefront Stacks
-        uses: fushinoryuu/gha-workflows/.github/actions/cdk-bootstrap-and-deploy@main
+      - name: Destroy Storefront Stacks
+        uses: fushinoryuu/gha-workflows/.github/actions/cdk-destroy@main
         with:
           stack-names: db,orders
           context: stage=dev

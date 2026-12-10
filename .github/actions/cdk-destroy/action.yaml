@@ -1,5 +1,5 @@
-name: 'CDK Deploy'
-description: 'Deploy CDK stacks'
+name: 'CDK Destroy'
+description: 'Destroy CDK stacks'
 
 inputs:
   stack-names:
@@ -13,6 +13,6 @@ inputs:
 runs:
   using: 'composite'
   steps:
-    - name: Deploy CDK stacks
+    - name: Destroy CDK stacks
       shell: pwsh
-      run: ${{ github.action_path }}/cdk-deploy.ps1 -stackNames "${{ inputs.stack-names }}" -context "${{ inputs.context }}"
+      run: ${{ github.action_path }}/cdk-destroy.ps1 -stackNames "${{ inputs.stack-names }}" -context "${{ inputs.context }}"

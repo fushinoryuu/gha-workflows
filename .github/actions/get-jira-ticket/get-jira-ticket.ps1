@@ -26,8 +26,7 @@ Write-Host "Branch Name: $branchName"
 
 if ($branchName.StartsWith("dependabot/")) {
     Write-Host "Dependabot branch!"
-    $stream = [System.IO.MemoryStream]::new([System.Text.Encoding]::UTF8.GetBytes($branchName))
-    $hash = (Get-FileHash -InputStream $stream -Algorithm SHA256).Hash
+    $hash = GetStringHash -givenString $branchName
     $jiraTicket = "BOT-" + $hash.Substring(0, 4)
 } else {
     switch ($branchName) {

@@ -1,0 +1,9 @@
+name: 'Get Jira Ticket'
+description: 'Get Jira ticket from branch name'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Get Jira ticket
+      shell: pwsh
+      run: ${{ github.action_path }}/get-jira-ticket.ps1

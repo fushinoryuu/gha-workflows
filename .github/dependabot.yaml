@@ -1,3 +1,5 @@
+# Version updates wait 7 days after a release (`cooldown`), so a bad release is usually found and pulled before it is proposed.
+# Security updates do not wait.
 version: 2
 
 updates:
@@ -7,6 +9,8 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
     groups:
       npm-minor-and-patch:
         update-types:
@@ -22,6 +26,8 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
     groups:
       actions-minor-and-patch:
         update-types:
